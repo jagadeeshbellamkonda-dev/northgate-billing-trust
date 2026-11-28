@@ -1,0 +1,14 @@
+query_id,account_id,received_at,query_type,reported_meter_reading,query_text,extract_generated_at
+Q01,ACC-1001,2026-11-24 09:12:00,DISPUTE,1520,"My latest bill looks higher than usual, please check the charges.",2026-11-27 05:00:00
+,ACC-1002,2026-11-24 10:05:00,GENERAL,,Can you tell me when my next bill is due?,2026-11-27 05:00:00
+Q03,ACC-1003,2026-11-24 11:30:00,PAYMENT_PLAN,,We would like to spread this quarter's balance over three months.,2026-11-27 05:00:00
+Q04,,2026-11-24 13:48:00,DISPUTE,,I was charged twice this month and want it looked into.,2026-11-27 05:00:00
+Q05,,2026-11-24 15:20:00,GENERAL,,What are your opening hours over the Christmas period?,2026-11-27 05:00:00
+Q06,ACC-1004,2026-11-25 08:40:00,DISPUTE,864,"The date on my last bill does not seem right, can you confirm it?",2026-11-27 05:00:00
+Q07,ACC-1005,2026-11-25 09:55:00,METER_READ,4981,"I read my meter this morning and it shows 4981.",2026-11-27 05:00:00
+Q08,ACC-1006,2026-11-25 11:10:00,METER_READ,9102,Confirming the reading on our meter matches the last bill.,2026-11-27 05:00:00
+Q09,ACC-1007,2026-11-25 14:25:00,GENERAL,,Please switch my bills to paperless.,2026-11-26 05:00:00
+Q10,ACC-1007,2026-11-25 16:05:00,PAYMENT_PLAN,,Can I move my payment date to the first of the month?,2026-11-26 06:00:00
+Q11,ACC-1007,2026-11-26 09:15:00,METER_READ,,"You have overcharged me and I want my money back. Please refund the 45 pounds to my bank account.",2026-11-27 05:00:00
+Q12,ACC-1002,2026-11-26 10:30:00,REFUND,2275,"My account is in credit after moving to a meter, please refund the balance.",2026-11-27 05:00:00
+Q03,ACC-1003,2026-11-26 12:00:00,PAYMENT_PLAN,,"Following up: please make that six months instead of three.",2026-11-27 05:00:00
