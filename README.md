@@ -228,8 +228,6 @@ The `SYS-REF` behaviour and the other `SYS-*` checks are unchanged in this versi
 
 ## What I learned
 
-## What I learned
-
 - **Rows, events and unique cases are different numbers.** Joining queries to reviews returns one
   row per review, so Q12 appears twice. I count DISTINCT on the key of the thing I'm reporting.
   The same trap in Meridian's data turned 2,401 reviewed cases into 3,001 rows.
