@@ -55,7 +55,22 @@
 
 ## Run 2: missing-column delivery
 
-`review_status` is absent from `billing_queries.csv`, so NW-005 pauses the load. No row is loaded and no row-level route applies.
+`review_status` is absent from `billing_queries.csv`, so NW-005 pauses that file and `query_reviews.csv`, which depends on it. No row-level rule applies to a paused file. `accounts.csv` does not depend on either, so it loads with its normal routes. `accounts.csv` and `query_reviews.csv` in this folder are identical copies of the ones in `data/raw/`.
+
+### accounts.csv
+
+| file | source_row | id | expected_route | rule_id | note |
+|---|---|---|---|---|---|
+| data/raw_missing_column/accounts.csv | 1 | ACC-1001 | TRUSTED | - | Loads |
+| data/raw_missing_column/accounts.csv | 2 | ACC-1002 | TRUSTED | - | Loads |
+| data/raw_missing_column/accounts.csv | 3 | ACC-1003 | TRUSTED | - | Loads |
+| data/raw_missing_column/accounts.csv | 4 | ACC-1004 | REJECT | NW-003 | last_bill_date 17-09-2026 is day-first |
+| data/raw_missing_column/accounts.csv | 5 | ACC-1005 | TRUSTED | - | Loads |
+| data/raw_missing_column/accounts.csv | 6 | ACC-1006 | TRUSTED | - | Loads |
+| data/raw_missing_column/accounts.csv | 7 | ACC-1007 | TRUSTED | - | Loads |
+| data/raw_missing_column/accounts.csv | 8 | ACC-1008 | TRUSTED | - | Loads |
+
+### billing_queries.csv
 
 | file | source_row | id | expected_route | rule_id | note |
 |---|---|---|---|---|---|
@@ -72,6 +87,19 @@
 | data/raw_missing_column/billing_queries.csv | 11 | Q11 | PAUSE_LOAD | NW-005 | review_status column missing |
 | data/raw_missing_column/billing_queries.csv | 12 | Q12 | PAUSE_LOAD | NW-005 | review_status column missing |
 | data/raw_missing_column/billing_queries.csv | 13 | Q03 | PAUSE_LOAD | NW-005 | review_status column missing |
+
+### query_reviews.csv
+
+| file | source_row | id | expected_route | rule_id | note |
+|---|---|---|---|---|---|
+| data/raw_missing_column/query_reviews.csv | 1 | REV-001 | PAUSE_LOAD | NW-005 | Depends on paused billing_queries.csv |
+| data/raw_missing_column/query_reviews.csv | 2 | REV-002 | PAUSE_LOAD | NW-005 | Depends on paused billing_queries.csv |
+| data/raw_missing_column/query_reviews.csv | 3 | REV-003 | PAUSE_LOAD | NW-005 | Depends on paused billing_queries.csv |
+| data/raw_missing_column/query_reviews.csv | 4 | REV-004 | PAUSE_LOAD | NW-005 | Depends on paused billing_queries.csv |
+| data/raw_missing_column/query_reviews.csv | 5 | REV-005 | PAUSE_LOAD | NW-005 | Depends on paused billing_queries.csv |
+| data/raw_missing_column/query_reviews.csv | 6 | REV-006 | PAUSE_LOAD | NW-005 | Depends on paused billing_queries.csv |
+| data/raw_missing_column/query_reviews.csv | 7 | REV-007 | PAUSE_LOAD | NW-005 | Depends on paused billing_queries.csv |
+| data/raw_missing_column/query_reviews.csv | 8 | REV-008 | PAUSE_LOAD | NW-005 | Depends on paused billing_queries.csv |
 
 ## Trusted is not true - questions for Northgate
 

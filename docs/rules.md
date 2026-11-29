@@ -53,7 +53,7 @@ Northgate Water is a fictional UK utility used for teaching.
 - **rule_type:** SCHEMA
 - **condition:** Every required file exists and contains every required column listed under "Required files and columns" below.
 - **failure_route:** PAUSE_LOAD
-- **reason:** A missing file or column means the export itself is broken, so no row from that delivery should be loaded.
+- **reason:** A missing file or column means that export is broken, so no row from the affected file, or from any file that depends on it, should be loaded. `billing_queries.csv` depends on `accounts.csv`, and `query_reviews.csv` depends on `billing_queries.csv`.
 
 ## 6. NW-006
 
