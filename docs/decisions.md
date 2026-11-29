@@ -42,3 +42,9 @@ Why:
 
 Open question for Northgate: if they need an all-or-nothing daily snapshot (every table from
 the same delivery), they should choose A instead. This is their call, not ours.
+
+## Open questions for Northgate (found during build)
+- SYS-REF rejects a query whose account is not in the same delivery. Is each daily export a
+  full snapshot (rule is correct) or incremental (rule would reject valid queries)?
+- Eight system integrity checks (SYS-*) were added by the build to cover gaps in NW-001..006.
+  Northgate should confirm them (listed in README).
