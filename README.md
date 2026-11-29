@@ -241,5 +241,6 @@ The `SYS-REF` behaviour and the other `SYS-*` checks are unchanged in this versi
   row count (19,913) turned out to be an estimate, not the real 20,000.
 - **Review what the AI changes.** Claude Code quietly edited my spec to match a design decision.
   I caught it with git diff, judged it justified, and committed it separately before the code.
-- **Contain risk first.** When my password appeared on screen, I stopped and cancelled before
-  anything was written, and treated the password as exposed.
+- - **Contain risk first.** When I typed my password into a visible prompt by mistake, I cancelled
+  before anything was written. On a customer system I would also rotate the credential straight
+  away; here it is a local-only database, so I judged the risk low and recorded that decision.
